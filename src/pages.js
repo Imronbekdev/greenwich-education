@@ -1,6 +1,8 @@
 import { SITE, COURSES, courseUrl } from "./data.js";
 import { pattern } from "./patterns.js";
 import { arrow, vars, plate, page, enrol, illo, STEPS, journeyPath, GLYPHS } from "./templates.js";
+import { DEMO } from "./demo.js";
+import { homeDemo, contactDemo, courseFacts, courseDemo } from "./demo-sections.js";
 
 const zh = (c) => (c.id === "zh" ? " zh" : "");
 const til = COURSES.filter((c) => c.cat === "til").length, kasb = COURSES.filter((c) => c.cat === "kasb").length;
@@ -115,18 +117,21 @@ ${journey(STEPS)}
   </div>
 </section>
 
+${homeDemo()}
+
 <section class="centre" id="aloqa">
   <div class="wrap centre__in">
     <div class="centre__copy">
-      <p class="eyebrow"><span class="idx">D</span>Markaz</p>
+      <p class="eyebrow"><span class="idx">${DEMO.on ? "H" : "D"}</span>Markaz</p>
       <h2 class="h2 split">Chilonzor <em>tumanida.</em></h2>
       <p class="lead reveal">Kurslar, qabul va joylar haqida bitta qoʻngʻiroqda bilib olasiz.</p>
     </div>
     ${ctx.images.has("markaz.webp") ? `<div class="centre__media reveal-clip"><img src="/img/markaz.webp" alt="Greenwich Education markazi" loading="lazy" data-parallax></div>` : ""}
     <div class="centre__card reveal">
       <div class="phones">${SITE.phones.map((p) => `<div class="phone"><a href="tel:${p.tel}">${p.label}</a><button type="button" data-copy="${p.tel}">Nusxa olish</button></div>`).join("")}</div>
-      <dl class="facts"><div><dt>Manzil</dt><dd>${SITE.district}, Toshkent</dd></div><div><dt>Qabul</dt><dd>Sentyabr oyi uchun ochiq</dd></div></dl>
+      ${DEMO.on ? "" : `<dl class="facts"><div><dt>Manzil</dt><dd>${SITE.district}, Toshkent</dd></div><div><dt>Qabul</dt><dd>Sentyabr oyi uchun ochiq</dd></div></dl>`}
     </div>
+    ${contactDemo()}
   </div>
 </section>
 
@@ -246,18 +251,21 @@ ${journey(steps, { compact: true, id: "yol", idx: "B", course: c })}
         <div><dt>Qabul</dt><dd>Sentyabr oyi uchun ochiq</dd></div>
         <div><dt>Manzil</dt><dd>${SITE.district}, Toshkent</dd></div>
         ${c.cert ? `<div><dt>Yakunda</dt><dd>Sertifikat</dd></div>` : ""}
+        ${courseFacts(c)}
       </dl>
       <div class="cinfo__call">
-        <p>Narx, dars jadvali, guruhlar va darajalar haqida administrator aytib beradi.</p>
+        <p>${DEMO.on ? "Joy band qilish va bepul sinov darsi uchun administratorga qoʻngʻiroq qiling." : "Narx, dars jadvali, guruhlar va darajalar haqida administrator aytib beradi."}</p>
         <div class="cinfo__tels">${SITE.phones.map((p) => `<a href="tel:${p.tel}">${p.label}</a>`).join("")}</div>
       </div>
     </div>
   </div>
 </section>
 
+${courseDemo(c)}
+
 <section class="cmore">
   <div class="wrap">
-    <div class="cmore__head"><p class="eyebrow"><span class="idx">D</span>Boshqa kurslar</p><a class="link-ar" href="/kurslar/">Barchasi</a></div>
+    <div class="cmore__head"><p class="eyebrow"><span class="idx">${DEMO.on ? "F" : "D"}</span>Boshqa kurslar</p><a class="link-ar" href="/kurslar/">Barchasi</a></div>
     <div class="cmore__row">${others.map((o) => `<a class="mini" href="${courseUrl(o)}">${plate(o, ctx, { size: "mini" })}<span class="mini__t"><b>${o.name}</b><span>${o.code}</span></span></a>`).join("")}</div>
   </div>
 </section>

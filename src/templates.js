@@ -2,6 +2,8 @@ import { SITE, COURSES, courseUrl } from "./data.js";
 import { pattern } from "./patterns.js";
 import { GLYPHS } from "./glyphs.js";
 export { GLYPHS };
+import { DEMO } from "./demo.js";
+import { demoFlag, telFab, social } from "./demo-sections.js";
 
 export const arrow = '<svg class="btn__ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 export const vars = (c) => `--c:${c.c};--ink-c:${c.ink};--acc:${c.acc};--txt:${c.ink === "#fff" ? c.c : c.acc};--rule:${c.ink === "#fff" ? "rgba(255,255,255,.22)" : "rgba(0,0,0,.15)"}`;
@@ -56,6 +58,8 @@ ${body}
 </main>
 ${footer()}
 <div class="mbar" data-mbar><a class="btn btn--ghost-w" href="tel:${SITE.phones[0].tel}">Qoʻngʻiroq</a><a class="btn btn--red" href="#ariza" data-scroll>Roʻyxatdan oʻtish</a></div>
+${telFab()}
+${demoFlag()}
 <div class="cursor" aria-hidden="true"><span>Ochish</span></div>
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="/app.js?v=${ctx.v}" defer></script>
@@ -84,6 +88,7 @@ function header(ctx, pageId) {
     <nav class="nav" aria-label="Asosiy">
       <button class="nav__link" data-mega-btn aria-expanded="false" aria-controls="mega"${pageId.startsWith("course") || pageId === "catalogue" ? ' aria-current="page"' : ""}><span class="roll" data-t="Kurslar">Kurslar</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
       <a class="nav__link" href="/#yol" data-scroll><span class="roll" data-t="Oʻqish yoʻli">Oʻqish yoʻli</span></a>
+      ${DEMO.on ? `<a class="nav__link" href="/#narxlar" data-scroll><span class="roll" data-t="Narxlar">Narxlar</span></a><a class="nav__link" href="/#ustozlar" data-scroll><span class="roll" data-t="Ustozlar">Ustozlar</span></a>` : ""}
       <a class="nav__link" href="/#aloqa" data-scroll${cur("x")}><span class="roll" data-t="Aloqa">Aloqa</span></a>
     </nav>
     <div class="hdr__act">
@@ -119,6 +124,7 @@ function mobileMenu() {
       <button class="mm__item" data-mm-acc aria-expanded="false">Kurslar<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
       <ul class="mm__sub">${COURSES.map((c) => `<li><a href="${courseUrl(c)}">${c.name}<span class="${zh(c).trim()}">${c.greet}</span></a></li>`).join("")}<li><a href="/kurslar/">Barcha kurslar<span>→</span></a></li></ul>
       <a class="mm__item" href="/#yol" data-scroll>Oʻqish yoʻli</a>
+      ${DEMO.on ? `<a class="mm__item" href="/#narxlar" data-scroll>Narxlar</a><a class="mm__item" href="/#ustozlar" data-scroll>Ustozlar</a><a class="mm__item" href="/#savollar" data-scroll>Savollar</a>` : ""}
       <a class="mm__item" href="/#aloqa" data-scroll>Aloqa</a>
       <a class="mm__item" href="#ariza" data-scroll>Roʻyxatdan oʻtish</a>
     </nav>
@@ -136,7 +142,7 @@ function footer() {
       <div class="ftr__cols">
         <div><span class="lbl">Tillar</span>${til.map((c) => `<a href="${courseUrl(c)}">${c.name}</a>`).join("")}</div>
         <div><span class="lbl">Kasb</span>${kasb.map((c) => `<a href="${courseUrl(c)}">${c.name}</a>`).join("")}<span class="lbl" style="margin-top:20px">Sahifalar</span><a href="/kurslar/">Barcha kurslar</a><a href="/#yol" data-scroll>Oʻqish yoʻli</a></div>
-        <div><span class="lbl">Aloqa</span>${tel(0)}${tel(1)}<span>${SITE.district}</span></div>
+        <div><span class="lbl">Aloqa</span>${tel(0)}${tel(1)}<span>${SITE.district}</span>${DEMO.on ? social("soc--ftr") : ""}</div>
       </div>
     </div>
     <div class="ftr__word" aria-hidden="true" data-ftr-word>GREENWICH</div>
@@ -164,13 +170,14 @@ export function enrol(preselect = null, heading = 'Sentyabr qabuli <em>ochiq.</e
           <p class="fld__err" id="e-course">Kursni tanlang</p>
         </fieldset>
         <button class="btn btn--red btn--lg btn--block magnetic" type="submit"><span class="btn__t">Davom etish</span>${arrow}<i class="btn__line"></i></button>
-        <p class="form__note">Onlayn ariza tizimi tez orada ulanadi. Hozircha yakuniy qadam — qoʻngʻiroq.</p>
+        <p class="form__note">${DEMO.on ? "Demo: yuborgandan keyin ariza administrator Telegramiga qanday kelishini koʻrasiz." : "Onlayn ariza tizimi tez orada ulanadi. Hozircha yakuniy qadam — qoʻngʻiroq."}</p>
       </div>
       <div class="form__ok" aria-live="polite">
         <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 22-24"/></svg>
         <h3 data-ok-title>Rahmat!</h3>
         <p data-ok-text>Joyingizni band qilish uchun qoʻngʻiroq qiling.</p>
         <div class="form__calls">${SITE.phones.map((p, i) => `<a class="btn ${i ? "btn--ghost" : "btn--red"} btn--lg" href="tel:${p.tel}">${p.label}</a>`).join("")}</div>
+        ${DEMO.on ? `<div class="tgprev" aria-label="Administrator Telegramiga keladigan xabar namunasi"><span class="lbl">Administrator Telegramiga keladi ${'<span class="nm">Demo</span>'}</span><div class="tgprev__msg"><b>Yangi ariza — Greenwich Education</b><span data-tg-body></span><small data-tg-time></small></div></div>` : ""}
         <button type="button" class="link-ar" data-form-reset>Maʼlumotni oʻzgartirish</button>
       </div>
     </form>

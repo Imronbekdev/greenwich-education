@@ -330,6 +330,13 @@ if (OC) {
   $("[data-oc-reset]", OC).addEventListener("click", () => { steps.forEach((s) => s.classList.remove("is-on")); ["a", "b", "c"].forEach((k) => ($(`[data-oc-${k}]`, OC).textContent = "—")); });
 }
 
+/* ---------------- Demo: placeholder links, counters ---------------- */
+$$("[data-demo-link]").forEach((b) => b.addEventListener("click", () => say(`Demo: ${b.dataset.demoLink} havolasi markazning haqiqiy sahifasi bilan almashtiriladi`)));
+$$("[data-count]").forEach((el) => {
+  const to = +el.dataset.count; el.textContent = RM ? fmt(to) : "0";
+  if (!RM) ScrollTrigger.create({ trigger: el, start: "top 92%", once: true, onEnter: () => tick(el, 0, to) });
+});
+
 /* ---------------- Copy phone ---------------- */
 const toast = $(".toast"); let toastT;
 const say = (m) => { toast.textContent = m; toast.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("is-on"), 2200); };
@@ -342,7 +349,7 @@ if (form) {
   let chosen = $(".chip[aria-pressed=true]")?.dataset.chip || null;
   const select = (id) => { chosen = id; $$(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.chip === id)); $(".chips").classList.remove("is-err"); };
   $$(".chip").forEach((c) => c.addEventListener("click", () => { select(c.dataset.chip); if (!RM) gsap.fromTo(c, { scale: 0.92 }, { scale: 1, duration: 0.5, ease: "elastic.out(1,.4)" }); }));
-  const mask = (v) => { let d = v.replace(/\D/g, ""); if (d.startsWith("998")) d = d.slice(3); d = d.slice(0, 9); const p = [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)].filter(Boolean); return "+998" + (p.length ? " " + p.join(" ") : " "); };
+  const mask = (v) => { let d = v.replace(/\D/g, ""); while (d.length > 9 && d.startsWith("998")) d = d.slice(3); if (d.length === 12 && d.startsWith("998")) d = d.slice(3); d = d.slice(0, 9); const p = [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)].filter(Boolean); return "+998" + (p.length ? " " + p.join(" ") : " "); };
   fTel.addEventListener("focus", () => { if (!fTel.value) fTel.value = "+998 "; });
   fTel.addEventListener("blur", () => { if (fTel.value.trim() === "+998") fTel.value = ""; });
   fTel.addEventListener("input", () => { fTel.value = mask(fTel.value); validate(fTel, true); });
@@ -363,7 +370,9 @@ if (form) {
     if (endpoint) { try { const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: fName.value.trim(), phone: fTel.value, course }) }); sent = r.ok; } catch (err) {} }
     gsap.fromTo(line, { width: "0%" }, { width: "100%", duration: RM ? 0 : 0.8, ease: "power2.inOut", onComplete: () => {
       $("[data-ok-title]").textContent = `Rahmat, ${name}!`;
-      $("[data-ok-text]").textContent = sent ? `“${course}” kursiga arizangiz yuborildi. Administrator siz bilan bogʻlanadi.` : `Yakuniy qadam: qoʻngʻiroq qiling va administratorga “${course}” kursini ayting.`;
+      $("[data-ok-text]").textContent = (sent || $("[data-tg-body]")) ? `“${course}” kursiga arizangiz yuborildi. Administrator siz bilan bogʻlanadi.` : `Yakuniy qadam: qoʻngʻiroq qiling va administratorga “${course}” kursini ayting.`;
+      const tgb = $("[data-tg-body]");
+      if (tgb) { tgb.textContent = `Ism: ${fName.value.trim()}\nTelefon: ${fTel.value}\nKurs: ${course}\nManba: sayt (${location.pathname})`; $("[data-tg-time]").textContent = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }); }
       form.classList.add("is-done");
       if (!RM) { const ci = $(".form__ok circle"), pa = $(".form__ok path"); [ci, pa].forEach((s) => { const L = s.getTotalLength(); gsap.set(s, { strokeDasharray: L, strokeDashoffset: L }); }); gsap.timeline().to(ci, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }).to(pa, { strokeDashoffset: 0, duration: 0.5 }, "-=.2").from(".form__ok > :not(svg)", { y: 16, opacity: 0, stagger: 0.06, duration: 0.7, ease: "expo.out" }, "-=.3"); }
     } });

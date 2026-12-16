@@ -41,3 +41,11 @@ npm run dev        # build + local server on http://localhost:4321
 ## Enrolment form
 
 There is no backend yet. After validation, the form asks the visitor to call and shows both numbers. When Greenwich chooses a destination (CRM or Telegram bot), set `window.GW_FORM_ENDPOINT` and the form will POST `{ name, phone, course }` there.
+
+## Demo content (branch `demo`)
+
+`src/demo.js` holds every sample value shown to the owner: address, hours, Telegram/Instagram, prices, schedule, teachers, results, reviews and FAQ. Each demo block on the page carries a yellow **Namuna** badge, and a small "Demo" label stays in the corner.
+
+- Replace the values in `src/demo.js` with real data from Greenwich, remove the `nm()` badges you no longer need, and set `DEMO.on = false` to hide anything not yet confirmed.
+- Telegram and Instagram buttons only show a notice until real usernames are added.
+- The enrolment form shows the Telegram message the administrator *would* receive; nothing is sent.
