@@ -14,8 +14,8 @@ export function plate(c, ctx, { size = "md", greet = true } = {}) {
   const img = ctx.images.has(`courses/${c.slug}.webp`);
   return `<span class="plate plate--${size}${img ? " has-img" : ""}" style="${vars(c)}">
     <span class="plate__pat">${pattern(c)}</span>
-    ${img ? `<img class="plate__img" src="/img/courses/${c.slug}.webp" alt="" loading="lazy" decoding="async">` : ""}
-    ${greet ? `<span class="plate__greet${zh(c)}">${c.greet}</span>` : ""}
+    ${img ? `<img class="plate__img" src="/img/courses/${c.slug}.webp" alt="" width="895" height="1120" loading="lazy" decoding="async">` : ""}
+    ${greet && !img ? `<span class="plate__greet${zh(c)}">${c.greet}</span>` : ""}
   </span>`;
 }
 

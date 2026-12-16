@@ -39,7 +39,6 @@ function journey(steps, { compact = false, id = "yol", idx = "B", course = null 
 export function home(ctx) {
   const deck = COURSES.map((c, i) => `<a class="dcard" data-i="${i}" href="${courseUrl(c)}" style="${vars(c)}" aria-label="${c.name} kursi">
       <span class="dcard__face"><span class="dcard__pat">${pattern(c)}</span>
-        ${ctx.images.has(`courses/${c.slug}.webp`) ? `<img class="dcard__img" src="/img/courses/${c.slug}.webp" alt="" decoding="async">` : ""}
         <span class="dcard__top"><span>${c.code}</span><span>${c.cat === "til" ? "Til" : "Kasb"}</span></span>
         <span class="dcard__greet${zh(c)}">${c.greet}</span>
         <span class="dcard__bot"><span class="dcard__name">${c.name}</span></span>
@@ -170,7 +169,7 @@ function onecWidget() {
 
 /* ---------- CATALOGUE ---------- */
 export function catalogue(ctx) {
-  const cards = COURSES.map((c) => `<a class="ccard" href="${courseUrl(c)}" data-cat="${c.cat}" data-flip-id="${c.id}" style="${vars(c)}">
+  const cards = COURSES.map((c) => `<a class="ccard${ctx.images.has(`courses/${c.slug}.webp`) ? " ccard--img" : ""}" href="${courseUrl(c)}" data-cat="${c.cat}" data-flip-id="${c.id}" style="${vars(c)}">
     <span class="ccard__in">${plate(c, ctx, { size: "card", greet: false })}
       <span class="ccard__top"><span>${c.code} · ${c.cat === "til" ? "Til" : "Kasb"}</span><span>${c.cert ? "Sertifikat bilan" : "Qabul ochiq"}</span></span>
       <span class="ccard__greet${zh(c)}"><span class="ccard__swap"><span>${c.greet}</span><span>${c.alt}</span></span></span>
