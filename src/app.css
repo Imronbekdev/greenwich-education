@@ -355,6 +355,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .deck__stage{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px var(--pad) 30px;margin:0 calc(-1*var(--pad));scrollbar-width:none;transform:none!important}
   .deck__stage::-webkit-scrollbar{display:none}
   .dcard{position:relative;left:auto;top:auto;flex:0 0 62%;max-width:280px;scroll-snap-align:center;transform:none!important}
+  .dcard[data-i="0"]{order:0}.dcard[data-i="1"]{order:1}.dcard[data-i="2"]{order:2}.dcard[data-i="3"]{order:3}.dcard[data-i="4"]{order:4}.dcard[data-i="5"]{order:5}
   .deck__hint{position:static}
   .hint-desk{display:none}.hint-touch{display:inline}
   .scrollcue{display:none}

@@ -40,6 +40,11 @@ export function page({ title, desc, path, pageId, body, ctx, theme = "" }) {
 <link rel="preload" href="/fonts/commissioner-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/app.css?v=${ctx.v}">
 <script>try{if(sessionStorage.getItem("gw-nav"))document.documentElement.classList.add("from-nav")}catch(e){}</script>
+<script type="application/ld+json">${JSON.stringify({
+  "@context": "https://schema.org", "@type": "EducationalOrganization", name: SITE.name, url: SITE.url,
+  logo: `${SITE.url}/img/crest.webp`, telephone: SITE.phones.map((p) => p.tel),
+  address: { "@type": "PostalAddress", addressLocality: "Toshkent", addressRegion: SITE.district, addressCountry: "UZ" },
+}).replace(/</g, "\\u003c")}</script>
 </head>
 <body class="is-loading ${theme}" data-page="${pageId}">
 <a class="skip" href="#main">Asosiy qismga oʻtish</a>

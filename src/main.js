@@ -144,7 +144,7 @@ const fan = [
 const deckScale = () => (deck ? Math.min(1, deck.clientWidth / 820) : 1);
 function placeDeck(animate) {
   if (!deck) return;
-  if (!isDesk()) { gsap.set(dcards, { clearProps: "all" }); return; }
+  if (!isDesk()) { gsap.set(dcards, { clearProps: "all" }); deck.scrollLeft = 0; return; }
   const s = deckScale();
   dcards.forEach((el, i) => {
     const f = fan[i] || fan[fan.length - 1];
