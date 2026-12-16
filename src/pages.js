@@ -117,12 +117,12 @@ ${journey(STEPS)}
   </div>
 </section>
 
-${homeDemo()}
+${homeDemo(ctx)}
 
 <section class="centre" id="aloqa">
   <div class="wrap centre__in">
     <div class="centre__copy">
-      <p class="eyebrow"><span class="idx">${DEMO.on ? "H" : "D"}</span>Markaz</p>
+      <p class="eyebrow"><span class="idx">${DEMO.on ? "I" : "D"}</span>Markaz</p>
       <h2 class="h2 split">Chilonzor <em>tumanida.</em></h2>
       <p class="lead reveal">Kurslar, qabul va joylar haqida bitta qoʻngʻiroqda bilib olasiz.</p>
     </div>

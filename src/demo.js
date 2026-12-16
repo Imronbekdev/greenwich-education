@@ -42,10 +42,22 @@ export const DEMO = {
   ],
 
   reviews: [
-    { name: "Sardor A.", course: "en", result: "IELTS 7.5", text: "Speaking boʻyicha eng koʻp yordam berdi. Har hafta mock test boʻlgani uchun imtihonda hayajonlanmadim." },
-    { name: "Madina X.", course: "bux", result: "Buxgalter boʻlib ishga kirdim", text: "1C dasturini kursda real hujjatlar bilan oʻrgandim. Ishga kirganimda hammasi tanish edi." },
-    { name: "Javohir R.", course: "zh", result: "HSK 4", text: "Ieroglif qoʻrqinchli tuyulgandi, lekin har dars kichik qadam bilan oʻtdi. Bir yilda HSK 4 ni topshirdim." },
-    { name: "Kamola S.", course: "de", result: "Goethe B1", text: "Guruh kichik, har kim gapiradi. Germaniyaga hujjat topshirish uchun kerakli darajaga yetdim." },
+    { name: "Sardor Abdullayev", course: "en", result: "IELTS 7.5", meta: "11-sinf oʻquvchisi", text: "Speaking boʻyicha eng koʻp yordam berdi. Har hafta mock test boʻlgani uchun haqiqiy imtihonda umuman hayajonlanmadim." },
+    { name: "Madina Xolmatova", course: "bux", result: "Buxgalter boʻlib ishga kirdim", meta: "Bitiruvchi, 2025", text: "1C dasturini kursda real hujjatlar bilan oʻrgandim. Ishga kirganimda hammasi tanish edi — birinchi haftadanoq mustaqil ishladim." },
+    { name: "Javohir Rasulov", course: "zh", result: "HSK 4", meta: "Talaba", text: "Ieroglif qoʻrqinchli tuyulgandi, lekin har dars kichik qadam bilan oʻtdi. Bir yilda HSK 4 ni topshirdim." },
+    { name: "Kamola Saidova", course: "de", result: "Goethe B1", meta: "Germaniyaga hujjat topshirdi", text: "Guruh kichik, har kim gapiradi. Germaniyaga hujjat topshirish uchun kerakli darajaga oʻz vaqtida yetdim." },
+    { name: "Diyor Tursunov", course: "ru", result: "Erkin suhbat", meta: "Sotuv menejeri", text: "Ishda mijozlar bilan rus tilida gaplashish qiyin edi. Uch oydan keyin telefonda bemalol suhbatlashadigan boʻldim." },
+    { name: "Shahnoza Ergasheva", course: "tr", result: "TÖMER B2", meta: "Turkiyada oʻqishga kirdi", text: "Darslar qiziqarli, serial va qoʻshiqlar bilan oʻtadi. Turkiyadagi universitetga til sertifikati bilan kirdim." },
+  ],
+
+  // What teachers say about how they teach (shown in the Ustozlar tab of the feedback section)
+  teacherQuotes: [
+    { t: 0, text: "Birinchi darsdanoq ingliz tilida gapirtiraman. Grammatika keyin keladi — avval ishonch." },
+    { t: 1, text: "Kirill harflarini bilganlar uchun rus tili tez ochiladi. Men har darsni hayotiy vaziyatdan boshlayman." },
+    { t: 2, text: "Nemis tili aniqlikni yaxshi koʻradi. Har bir qoidani jadval va misol bilan koʻrsataman." },
+    { t: 3, text: "Turk tili oʻzbek tiliga juda yaqin — oʻquvchilarim buni ikkinchi haftadayoq sezadi." },
+    { t: 4, text: "Har bir ieroglifning ortida rasm bor. Shu rasmni koʻrsatsangiz, yodlash oʻyinga aylanadi." },
+    { t: 5, text: "Kursda faqat nazariya emas: har bir oʻquvchi 1C da oʻz korxonasining hisobini yuritadi." },
   ],
 
   faq: [

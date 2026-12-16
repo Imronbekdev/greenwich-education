@@ -826,3 +826,58 @@ html.from-nav .curtain__mark{opacity:1}
 .form__ok:has(.tgprev) svg{width:60px;height:60px}
 .form__ok:has(.tgprev) h3{font-size:36px;margin:4px 0 0}
 .form__ok:has(.tgprev) .form__calls{display:none}
+
+/* ---------- Avatars (monogram; real photo replaces automatically) ---------- */
+.av{position:relative;flex:none;display:inline-block;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,var(--acc),var(--c) 40%,var(--acc) 70%,#C9891E 90%,var(--acc))}
+.av__in,.av img{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid #fff;object-fit:cover;
+  background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--c) 70%,#fff) 0%,var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000) 100%)}
+.av__in b{font:400 1em/1 var(--serif);color:#fff;letter-spacing:.02em;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.av__code{position:absolute;right:-4px;bottom:0;padding:3px 6px;border-radius:999px;background:var(--navy);color:#fff;border:2px solid #fff;font:600 9px/1 var(--sans);letter-spacing:.1em;font-style:normal;text-transform:uppercase}
+.av--sm{width:44px;height:44px;font-size:16px}.av--sm .av__code{display:none}
+.av--md{width:64px;height:64px;font-size:22px}
+.av--lg{width:76px;height:76px;font-size:28px}
+.av--xl{width:104px;height:104px;font-size:38px}
+.av--xl .av__code{font-size:10px;padding:4px 8px}
+
+/* Teacher card with avatar */
+.tch{align-items:center}
+.tch .av{margin-left:2px}
+
+/* Review card avatar */
+.rev figcaption{gap:12px}.rev__who{display:flex;flex-direction:column;line-height:1.25}.rev__who small{color:var(--mut);font-size:12px}
+.stars{color:#E7A824;letter-spacing:2px;font-size:15px}
+
+/* ---------- Feedback section ---------- */
+.fb{padding:clamp(96px,12vw,176px) 0;background:var(--paper);overflow:hidden}
+.fb__box{position:relative;background:#fff;border-radius:6px;box-shadow:0 30px 80px -30px rgba(2,29,68,.25),0 0 0 1px var(--line);padding:clamp(28px,4vw,64px)}
+.fb__panel{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,4vw,72px);align-items:center}
+.fb__stage{position:relative;min-height:320px;display:flex;flex-direction:column;justify-content:center}
+.fb__slide{margin:0}
+.fb__q{font:400 160px/.6 var(--serif);color:var(--c);height:64px;margin-bottom:8px;transform-origin:left bottom}
+.fb__slide blockquote{margin:0 0 34px;font:400 clamp(24px,2.5vw,38px)/1.25 var(--serif);letter-spacing:-.01em;color:var(--navy)}
+.fb__slide figcaption{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.fb__who{display:flex;flex-direction:column;gap:2px}.fb__who b{font-size:17px}.fb__who span{color:var(--mut);font-size:14px}
+.fb__tag{margin-left:auto;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c);font-weight:600;font-size:14px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,#fff)}
+.fb__bar{position:absolute;left:0;right:0;bottom:-24px;height:2px;background:var(--line)}
+.fb__bar i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0)}
+.fb__thumbs{display:grid;gap:8px}
+.fb__th{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:999px;text-align:left;transition:background .3s,box-shadow .3s,opacity .3s;opacity:.55}
+.fb__th:hover{opacity:.9;background:var(--paper)}
+.fb__th.is-on{opacity:1;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.fb__th span{display:flex;flex-direction:column;line-height:1.25}.fb__th b{font-size:15px}.fb__th small{color:var(--mut);font-size:12px}
+.fb__rate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.fb__rate .stars{font-size:18px}.fb__rate b{color:var(--navy);font-size:16px}
+@media (max-width:1024px){.fb__panel{grid-template-columns:1fr}.fb__stage{min-height:0}.fb__thumbs{grid-template-columns:repeat(3,1fr)}.fb__bar{bottom:-18px}}
+@media (max-width:700px){
+  .fb__box{padding:24px 20px}
+  .fb__q{font-size:110px;height:44px}
+  .fb__slide blockquote{font-size:22px;margin-bottom:24px}
+  .fb__tag{margin-left:0}
+  .fb__thumbs{display:flex;overflow-x:auto;gap:6px;margin:0 -20px;padding:4px 20px;scrollbar-width:none}
+  .fb__th{flex:none;padding:6px 12px 6px 6px}.fb__th small{display:none}
+  .tch .av--xl{width:80px;height:80px;font-size:30px}
+}
+.fb__panel[hidden],.fb__slide[hidden]{display:none}
+.fb__th{opacity:.7}.fb__th .av{filter:saturate(.6)}.fb__th.is-on .av,.fb__th:hover .av{filter:none}
+.fb__th,.fb__th:hover{opacity:1}.fb__th b{color:var(--mut)}.fb__th.is-on b,.fb__th:hover b{color:var(--navy)}
+.fb__th .av{opacity:.75}.fb__th.is-on .av,.fb__th:hover .av{opacity:1}

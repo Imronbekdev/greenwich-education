@@ -17,10 +17,19 @@ export const social = (cls = "") => `<div class="soc ${cls}">
   <button type="button" class="soc__b soc__b--ig" data-demo-link="Instagram">${ico.ig}<span>Instagram<small>${DEMO.contact.instagram}</small></span></button>
 </div>`;
 
+/* Premium monogram avatar; a real photo at /img/people/<slug>.webp replaces it automatically */
+const slugify = (n) => n.toLowerCase().replace(/[ʻʼ'`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const avatar = (name, c, { size = "md", ctx = null, role = "" } = {}) => {
+  const photo = ctx && ctx.images.has(`people/${slugify(name)}.webp`);
+  return `<span class="av av--${size}" style="${vars(c)}" aria-hidden="true">
+    ${photo ? `<img src="/img/people/${slugify(name)}.webp" alt="" loading="lazy">` : `<span class="av__in"><b>${initials(name)}</b></span>`}
+    <i class="av__code">${role || c.code}</i></span>`;
+};
+
 export const teacherCard = (t, { compact = false } = {}) => {
   const c = byId(t.course);
   return `<article class="tch${compact ? " tch--c" : ""}" style="${vars(c)}">
-  <div class="tch__av" aria-hidden="true"><span>${initials(t.name)}</span><i>${c.code}</i></div>
+  ${avatar(t.name, c, { size: "xl", role: "Ustoz" })}
   <div class="tch__b"><h3>${t.name}</h3><p class="tch__c">${c.name} ustozi</p>
     <dl><div><dt>Malaka</dt><dd>${t.cred}</dd></div><div><dt>Tajriba</dt><dd>${t.years} yil</dd></div></dl></div>
 </article>`;
@@ -30,8 +39,8 @@ export const reviewCard = (r) => {
   const c = byId(r.course);
   return `<figure class="rev" style="${vars(c)}">
   <div class="rev__top"><span class="rev__res">${r.result}</span><span class="rev__k">${c.name}</span></div>
-  <blockquote>“${r.text}”</blockquote>
-  <figcaption><span class="rev__av" aria-hidden="true">${initials(r.name)}</span><b>${r.name}</b>${nm()}</figcaption>
+  ${stars}<blockquote>“${r.text}”</blockquote>
+  <figcaption>${avatar(r.name, c, { size: "sm" })}<span class="rev__who"><b>${r.name}</b><small>${r.meta || ""}</small></span>${nm()}</figcaption>
 </figure>`;
 };
 
@@ -53,8 +62,44 @@ export function certificateSvg(title = "Buxgalteriya va 1C") {
 </svg>`;
 }
 
+/* ---------------- Feedback: students + teachers ---------------- */
+const stars = '<span class="stars" aria-label="5 dan 5">★★★★★</span>';
+export function feedback(ctx) {
+  const people = {
+    s: DEMO.reviews.map((r) => ({ name: r.name, c: byId(r.course), sub: `${byId(r.course).name} · ${r.meta}`, tag: r.result, text: r.text })),
+    t: DEMO.teacherQuotes.map((q) => { const t = DEMO.teachers[q.t]; const c = byId(t.course); return { name: t.name, c, sub: `${c.name} ustozi · ${t.years} yil tajriba`, tag: t.cred, text: q.text, role: "Ustoz" }; }),
+  };
+  const slides = (k) => people[k].map((p, i) => `<figure class="fb__slide${i ? "" : " is-on"}" data-fb-slide="${i}" style="${vars(p.c)}"${i ? " hidden" : ""}>
+      <div class="fb__q" aria-hidden="true">“</div>
+      <blockquote>${p.text}</blockquote>
+      <figcaption>${avatar(p.name, p.c, { size: "lg", ctx, role: p.role || "" })}<span class="fb__who"><b>${p.name}</b><span>${p.sub}</span></span><span class="fb__tag">${p.tag}</span></figcaption>
+    </figure>`).join("");
+  const thumbs = (k) => people[k].map((p, i) => `<button type="button" class="fb__th${i ? "" : " is-on"}" data-fb-go="${i}" aria-label="${p.name}" aria-pressed="${!i}">${avatar(p.name, p.c, { size: "sm", ctx, role: p.role || "" })}<span><b>${p.name.split(" ")[0]}</b><small>${p.tag}</small></span></button>`).join("");
+  const panel = (k, label) => `<div class="fb__panel" data-fb="${k}"${k === "t" ? " hidden" : ""} role="tabpanel" aria-label="${label}">
+      <div class="fb__stage">${slides(k)}<div class="fb__bar" aria-hidden="true"><i></i></div></div>
+      <div class="fb__thumbs">${thumbs(k)}</div>
+    </div>`;
+  return `<section class="fb" id="fikrlar">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="idx">E</span>Fikrlar ${nm()}</p><h2 class="h2 split">Ular <em>nima deydi.</em></h2></div>
+      <div class="sec-head__r">
+        <p class="muted reveal">Oʻquvchilar natijasi va ustozlarning yondashuvi — ularning oʻz soʻzlari bilan. Ism, rasm va matnlar — namuna.</p>
+        <div class="tabs fb__tabs" role="tablist" aria-label="Fikrlar"><span class="tabs__pill" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-fb-tab="s">Oʻquvchilar <small>${people.s.length}</small></button>
+          <button role="tab" aria-selected="false" data-fb-tab="t">Ustozlar <small>${people.t.length}</small></button>
+        </div>
+      </div>
+    </div>
+    <div class="fb__box reveal">${panel("s", "Oʻquvchilar fikri")}${panel("t", "Ustozlar fikri")}
+      <div class="fb__rate">${stars}<span><b>4.9</b> / 5 · Google va Yandex sharhlari</span>${nm()}</div>
+    </div>
+  </div>
+</section>`;
+}
+
 /* ---------------- Home sections ---------------- */
-export function homeDemo() {
+export function homeDemo(ctx) {
   if (!DEMO.on) return "";
   const stats = DEMO.stats.map((s) => `<div class="stat"><b><span data-count="${s.n}">0</span>${s.suffix}</b><span>${s.label}</span></div>`).join("");
   const rows = COURSES.map((c) => {
@@ -71,14 +116,15 @@ export function homeDemo() {
       <p class="muted reveal sec-head__r">Bitiruvchilarimiz natijalari va fikrlari. Barcha raqamlar va sharhlar — namuna; ishga tushirishdan oldin markazning haqiqiy natijalari bilan almashtiriladi.</p>
     </div>
     <div class="stats reveal">${stats}</div>
-    <div class="revs" data-revs>${DEMO.reviews.map(reviewCard).join("")}</div>
   </div>
 </section>
+
+${feedback(ctx)}
 
 <section class="teachers" id="ustozlar">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow"><span class="idx">E</span>Ustozlar ${nm()}</p><h2 class="h2 split">Har bir kursning <em>oʻz ustozi.</em></h2></div>
+      <div><p class="eyebrow"><span class="idx">F</span>Ustozlar ${nm()}</p><h2 class="h2 split">Har bir kursning <em>oʻz ustozi.</em></h2></div>
       <p class="muted reveal sec-head__r">Ism, malaka va tajriba — namuna. Haqiqiy ustozlar, ularning roziligi bilan, rasm va sertifikatlari bilan qoʻshiladi.</p>
     </div>
     <div class="tgrid">${DEMO.teachers.map((t) => teacherCard(t)).join("")}</div>
@@ -88,7 +134,7 @@ export function homeDemo() {
 <section class="prices" id="narxlar">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow"><span class="idx">F</span>Narxlar va jadval ${nm()}</p><h2 class="h2 split">Hammasi <em>ochiq-oydin.</em></h2></div>
+      <div><p class="eyebrow"><span class="idx">G</span>Narxlar va jadval ${nm()}</p><h2 class="h2 split">Hammasi <em>ochiq-oydin.</em></h2></div>
       <p class="muted reveal sec-head__r">Oylik toʻlov, dars kunlari va guruh hajmi. Narxlar — namuna.</p>
     </div>
     <div class="ptable reveal"><table>
@@ -112,7 +158,7 @@ export function homeDemo() {
 
 <section class="faq" id="savollar">
   <div class="wrap faq__in">
-    <div><p class="eyebrow"><span class="idx">G</span>Savollar ${nm()}</p><h2 class="h2 split">Koʻp beriladigan <em>savollar.</em></h2>
+    <div><p class="eyebrow"><span class="idx">H</span>Savollar ${nm()}</p><h2 class="h2 split">Koʻp beriladigan <em>savollar.</em></h2>
       <p class="lead reveal">Javob topmadingizmi? Qoʻngʻiroq qiling yoki Telegramda yozing.</p>${social("reveal")}</div>
     <div class="faq__list reveal">${faq}</div>
   </div>

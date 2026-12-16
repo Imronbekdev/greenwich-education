@@ -330,6 +330,44 @@ if (OC) {
   $("[data-oc-reset]", OC).addEventListener("click", () => { steps.forEach((s) => s.classList.remove("is-on")); ["a", "b", "c"].forEach((k) => ($(`[data-oc-${k}]`, OC).textContent = "—")); });
 }
 
+/* ---------------- Feedback carousel (students / teachers) ---------------- */
+const FB = $("#fikrlar");
+if (FB) {
+  const tabsEl = $(".fb__tabs", FB), pill = $(".tabs__pill", tabsEl), DUR = 7;
+  let panel = $("[data-fb]:not([hidden])", FB), idx = 0, timer = null, paused = false;
+  const bar = () => $(".fb__bar i", panel);
+  const show = (i, user) => {
+    const slides = $$("[data-fb-slide]", panel), ths = $$("[data-fb-go]", panel);
+    i = (i + slides.length) % slides.length; if (i === idx && !user) return;
+    const from = slides[idx], to = slides[i];
+    ths.forEach((t, k) => { t.classList.toggle("is-on", k === i); t.setAttribute("aria-pressed", k === i); });
+    if (from !== to) {
+      from.classList.remove("is-on"); from.hidden = true; to.hidden = false; to.classList.add("is-on");
+      if (!RM) gsap.timeline().fromTo($("blockquote", to), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out" })
+        .fromTo($(".fb__q", to), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(2)" }, 0)
+        .fromTo($("figcaption", to), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.12);
+    }
+    idx = i; run();
+  };
+  const run = () => {
+    clearTimeout(timer); if (RM) return;
+    gsap.killTweensOf(bar()); gsap.fromTo(bar(), { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none", paused });
+    timer = setTimeout(() => { if (!paused) show(idx + 1); else run(); }, DUR * 1000);
+  };
+  $$("[data-fb-go]", FB).forEach((b) => b.addEventListener("click", () => show(+b.dataset.fbGo, true)));
+  $$("[data-fb-tab]", FB).forEach((t) => t.addEventListener("click", () => {
+    $$("[data-fb-tab]", FB).forEach((b) => b.setAttribute("aria-selected", b === t));
+    if (!RM) gsap.to(pill, { x: t.offsetLeft - 5, width: t.offsetWidth, duration: 0.6, ease: "expo.out" }); else gsap.set(pill, { x: t.offsetLeft - 5, width: t.offsetWidth });
+    $$("[data-fb]", FB).forEach((p) => (p.hidden = p.dataset.fb !== t.dataset.fbTab));
+    panel = $(`[data-fb="${t.dataset.fbTab}"]`, FB); idx = $$("[data-fb-slide]", panel).findIndex((s) => !s.hidden); show(0, true);
+    if (!RM) gsap.from($$(".fb__th", panel), { y: 14, opacity: 0, stagger: 0.04, duration: 0.6, ease: "expo.out" });
+  }));
+  const box = $(".fb__box", FB);
+  box.addEventListener("pointerenter", () => { paused = true; gsap.getTweensOf(bar()).forEach((tw) => tw.pause()); });
+  box.addEventListener("pointerleave", () => { paused = false; gsap.getTweensOf(bar()).forEach((tw) => tw.resume()); });
+  ScrollTrigger.create({ trigger: FB, start: "top 70%", once: true, onEnter: run });
+}
+
 /* ---------------- Demo: placeholder links, counters ---------------- */
 $$("[data-demo-link]").forEach((b) => b.addEventListener("click", () => say(`Demo: ${b.dataset.demoLink} havolasi markazning haqiqiy sahifasi bilan almashtiriladi`)));
 $$("[data-count]").forEach((el) => {

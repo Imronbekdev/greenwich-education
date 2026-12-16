@@ -124,7 +124,7 @@ function mobileMenu() {
       <button class="mm__item" data-mm-acc aria-expanded="false">Kurslar<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
       <ul class="mm__sub">${COURSES.map((c) => `<li><a href="${courseUrl(c)}">${c.name}<span class="${zh(c).trim()}">${c.greet}</span></a></li>`).join("")}<li><a href="/kurslar/">Barcha kurslar<span>→</span></a></li></ul>
       <a class="mm__item" href="/#yol" data-scroll>Oʻqish yoʻli</a>
-      ${DEMO.on ? `<a class="mm__item" href="/#narxlar" data-scroll>Narxlar</a><a class="mm__item" href="/#ustozlar" data-scroll>Ustozlar</a><a class="mm__item" href="/#savollar" data-scroll>Savollar</a>` : ""}
+      ${DEMO.on ? `<a class="mm__item" href="/#narxlar" data-scroll>Narxlar</a><a class="mm__item" href="/#ustozlar" data-scroll>Ustozlar</a><a class="mm__item" href="/#fikrlar" data-scroll>Fikrlar</a><a class="mm__item" href="/#savollar" data-scroll>Savollar</a>` : ""}
       <a class="mm__item" href="/#aloqa" data-scroll>Aloqa</a>
       <a class="mm__item" href="#ariza" data-scroll>Roʻyxatdan oʻtish</a>
     </nav>
