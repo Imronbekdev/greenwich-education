@@ -881,3 +881,4 @@ html.from-nav .curtain__mark{opacity:1}
 .fb__th{opacity:.7}.fb__th .av{filter:saturate(.6)}.fb__th.is-on .av,.fb__th:hover .av{filter:none}
 .fb__th,.fb__th:hover{opacity:1}.fb__th b{color:var(--mut)}.fb__th.is-on b,.fb__th:hover b{color:var(--navy)}
 .fb__th .av{opacity:.75}.fb__th.is-on .av,.fb__th:hover .av{opacity:1}
+.av--lg{width:88px;height:88px}

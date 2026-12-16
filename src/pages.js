@@ -261,7 +261,7 @@ ${journey(steps, { compact: true, id: "yol", idx: "B", course: c })}
   </div>
 </section>
 
-${courseDemo(c)}
+${courseDemo(c, ctx)}
 
 <section class="cmore">
   <div class="wrap">

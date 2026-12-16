@@ -26,21 +26,21 @@ export const avatar = (name, c, { size = "md", ctx = null, role = "" } = {}) => 
     <i class="av__code">${role || c.code}</i></span>`;
 };
 
-export const teacherCard = (t, { compact = false } = {}) => {
+export const teacherCard = (t, { compact = false, ctx = null } = {}) => {
   const c = byId(t.course);
   return `<article class="tch${compact ? " tch--c" : ""}" style="${vars(c)}">
-  ${avatar(t.name, c, { size: "xl", role: "Ustoz" })}
+  ${avatar(t.name, c, { size: "xl", role: "Ustoz", ctx })}
   <div class="tch__b"><h3>${t.name}</h3><p class="tch__c">${c.name} ustozi</p>
     <dl><div><dt>Malaka</dt><dd>${t.cred}</dd></div><div><dt>Tajriba</dt><dd>${t.years} yil</dd></div></dl></div>
 </article>`;
 };
 
-export const reviewCard = (r) => {
+export const reviewCard = (r, ctx = null) => {
   const c = byId(r.course);
   return `<figure class="rev" style="${vars(c)}">
   <div class="rev__top"><span class="rev__res">${r.result}</span><span class="rev__k">${c.name}</span></div>
   ${stars}<blockquote>“${r.text}”</blockquote>
-  <figcaption>${avatar(r.name, c, { size: "sm" })}<span class="rev__who"><b>${r.name}</b><small>${r.meta || ""}</small></span>${nm()}</figcaption>
+  <figcaption>${avatar(r.name, c, { size: "sm", ctx })}<span class="rev__who"><b>${r.name}</b><small>${r.meta || ""}</small></span>${nm()}</figcaption>
 </figure>`;
 };
 
@@ -127,7 +127,7 @@ ${feedback(ctx)}
       <div><p class="eyebrow"><span class="idx">F</span>Ustozlar ${nm()}</p><h2 class="h2 split">Har bir kursning <em>oʻz ustozi.</em></h2></div>
       <p class="muted reveal sec-head__r">Ism, malaka va tajriba — namuna. Haqiqiy ustozlar, ularning roziligi bilan, rasm va sertifikatlari bilan qoʻshiladi.</p>
     </div>
-    <div class="tgrid">${DEMO.teachers.map((t) => teacherCard(t)).join("")}</div>
+    <div class="tgrid">${DEMO.teachers.map((t) => teacherCard(t, { ctx })).join("")}</div>
   </div>
 </section>
 
@@ -196,7 +196,7 @@ export function courseFacts(c) {
         <div class="facts__pr"><dt>Narx</dt><dd>${fmtSum(d.price)} / oy</dd></div>`;
 }
 
-export function courseDemo(c) {
+export function courseDemo(c, ctx) {
   if (!DEMO.on) return "";
   const d = DEMO.courses[c.id];
   const t = DEMO.teachers[d.teacher];
@@ -205,8 +205,8 @@ export function courseDemo(c) {
   <div class="wrap cdemo__in">
     <div class="cdemo__col">
       <p class="eyebrow"><span class="idx">D</span>Ustoz ${nm()}</p>
-      ${teacherCard(t)}
-      ${revs.length ? revs.map(reviewCard).join("") : `<div class="perk perk--red"><span class="lbl">Birinchi qadam</span><h3>Bepul sinov darsi</h3><p>Toʻlovdan oldin bitta darsga qatnashing va darajangizni bepul aniqlang.</p><a class="btn btn--white" href="#ariza" data-scroll><span class="btn__t">Sinov darsiga yozilish</span>${arrow}</a></div>`}
+      ${teacherCard(t, { ctx })}
+      ${revs.length ? revs.map((r) => reviewCard(r, ctx)).join("") : `<div class="perk perk--red"><span class="lbl">Birinchi qadam</span><h3>Bepul sinov darsi</h3><p>Toʻlovdan oldin bitta darsga qatnashing va darajangizni bepul aniqlang.</p><a class="btn btn--white" href="#ariza" data-scroll><span class="btn__t">Sinov darsiga yozilish</span>${arrow}</a></div>`}
     </div>
     ${c.cert ? `<div class="cdemo__cert"><p class="eyebrow"><span class="idx">E</span>Sertifikat ${nm()}</p>${certificateSvg(c.name)}</div>` : `<div class="cdemo__col"><p class="eyebrow"><span class="idx">E</span>Savollar ${nm()}</p><div class="faq__list">${DEMO.faq.slice(0, 4).map(([q, a]) => `<details class="faq__i"><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join("")}</div></div>`}
   </div>
