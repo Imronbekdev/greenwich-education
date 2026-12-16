@@ -37,7 +37,7 @@ function journey(steps, { compact = false, id = "yol", idx = "B", course = null 
 
 /* ---------- HOME ---------- */
 export function home(ctx) {
-  const deck = COURSES.map((c, i) => `<a class="dcard" data-i="${i}" href="${courseUrl(c)}" style="${vars(c)}" aria-label="${c.name} kursi">
+  const deck = COURSES.map((c, i) => [c, i]).reverse().map(([c, i]) => `<a class="dcard" data-i="${i}" href="${courseUrl(c)}" style="${vars(c)};order:${i}" aria-label="${c.name} kursi">
       <span class="dcard__face"><span class="dcard__pat">${pattern(c)}</span>
         <span class="dcard__top"><span>${c.code}</span><span>${c.cat === "til" ? "Til" : "Kasb"}</span></span>
         <span class="dcard__greet${zh(c)}">${c.greet}</span>
